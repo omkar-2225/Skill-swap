@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Profile - Micro Skill Swap</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Inter font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Apply Inter font */
+        body {
+            font-family: 'Inter', sans-serif;
+            /* Create the subtle gradient background from the screenshots */
+            background-color: #0d1117; /* Fallback */
+            background-image: radial-gradient(circle at top left, rgba(0, 150, 150, 0.15), transparent 30%),
+                              radial-gradient(circle at bottom right, rgba(0, 150, 150, 0.1), transparent 40%);
+            background-attachment: fixed;
+        }
+        /* Custom teal color matching the screenshot */
+        .text-custom-teal {
+            color: #00e0c6;
+        }
+        .bg-custom-teal {
+            background-color: #00e0c6;
+        }
+        .border-custom-teal {
+            border-color: #00e0c6;
+        }
+    </style>
+</head>
+<body class="text-gray-300 min-h-screen">
+
+    <!-- Header / Navbar -->
+    <header class="bg-gray-900/50 backdrop-blur-sm sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="index.html" class="flex items-center space-x-2 text-xl font-bold text-white">
+                <!-- Placeholder Logo Icon -->
+                <svg class="w-7 h-7 text-custom-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.218 10.372c.364.01.728.019 1.092.019.364 0 .728-.009 1.092-.019m-1.092 5.618c.364.01.728.019 1.092.019.364 0 .728-.009 1.092-.019m-1.092-2.809c.364.01.728.019 1.092.019.364 0 .728-.009 1.092-.019m-7.644-5.618c.364.01.728.019 1.092.019.364 0 .728-.009 1.092-.019m-1.092 5.618c.364.01.728.019 1.092.019.364 0 .728-.009 1.092-.019m-1.092-2.809c.364.01.728.019 1.092.019.364 0 .728-.009 1.092-.019M4.782 10.372c.364.01.728.019 1.092.019.364 0 .728-.009 1.092-.019m-1.092 5.618c.364.01.728.019 1.092.019.364 0 .728-.009 1.092-.019m-1.092-2.809c.364.01.728.019 1.092.019.364 0 .728-.009 1.092-.019M9 12a3 3 0 11-6 0 3 3 0 016 0zm12 0a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                <span class="text-white">MICRO</span>
+                <span class="text-custom-teal">SKILL SWAP</span>
+            </a>
+            
+            <!-- Navigation Links (Hidden on mobile) -->
+            <div class="hidden md:flex items-center space-x-6">
+                <a href="index.html" class="text-gray-300 hover:text-custom-teal transition duration-300">HOME</a>
+                <a href="find.html" class="text-gray-300 hover:text-custom-teal transition duration-300">FIND</a>
+                <a href="profile.html" class="text-custom-teal font-bold transition duration-300">PROFILE</a>
+                <a href="#" class="text-gray-300 hover:text-custom-teal transition duration-300">TRACKER</a>
+                <a href="#" class="text-gray-300 hover:text-custom-teal transition duration-300">SELL COURSES</a>
+                <a href="#" class="text-gray-300 hover:text-custom-teal transition duration-300">CONTACT US</a>
+            </div>
+            
+            <!-- Mobile Menu Button (Optional, but good practice) -->
+            <!-- <div class="md:hidden"> ... </div> -->
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-6 py-16 md:py-24">
+
+        <!-- Profile Details Section -->
+        <section id="profile">
+            <h2 class="text-center text-4xl font-bold text-white mb-16">
+                EDIT YOUR PROFILE
+            </h2>
+            <div class="bg-gray-800/60 rounded-lg border border-gray-700 shadow-xl max-w-4xl mx-auto p-8 md:p-12">
+                
+                <form id="profile-form" class="space-y-8">
+                    
+                    <!-- Profile Picture & Name/Title -->
+                    <div class="flex flex-col md:flex-row items-center space-y-6 md:space-y-0 md:space-x-8">
+                        <!-- Profile Picture -->
+                        <div class="md:flex-shrink-0 text-center">
+                            <img class="h-48 w-48 rounded-full mx-auto object-cover border-4 border-custom-teal" 
+                                 src="https://placehold.co/200x200/2d3748/00e0c6?text=AJ" 
+                                 alt="Profile Picture"
+                                 onerror="this.src='https://placehold.co/200x200/2d3748/00e0c6?text=AJ'"
+                                 id="profile-pic-preview">
+                            <label for="profile-pic-url" class="mt-4 block text-sm font-medium text-custom-teal hover:text-teal-400 cursor-pointer">
+                                Change Photo URL
+                            </label>
+                            <input type="text" name="profile-pic-url" id="profile-pic-url" class="mt-2 block w-full bg-gray-700/50 border border-gray-600 rounded-lg p-2 text-white placeholder-gray-400 text-sm focus:outline-none focus:ring-2 focus:ring-custom-teal focus:border-custom-teal" placeholder="Image URL" oninput="document.getElementById('profile-pic-preview').src = this.value || 'https://placehold.co/200x200/2d3748/00e0c6?text=AJ'">
+                             <p class="text-xs text-gray-500 mt-1">(Paste an image URL)</p>
+                        </div>
+                        
+                        <!-- Name & Title -->
+                        <div class="flex-1 w-full space-y-6">
+                            <div>
+                                <label for="full-name" class="block text-sm font-medium text-custom-teal">Full Name</label>
+                                <input type="text" name="full-name" id="full-name" value="Alex Johnson" class="mt-2 block w-full bg-gray-700/50 border border-gray-600 rounded-lg p-3 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-custom-teal focus:border-custom-teal">
+                            </div>
+                            
+                            <div>
+                                <label for="title" class="block text-sm font-medium text-custom-teal">Title / Headline</label>
+                                <input type="text" name="title" id="title" value="Web Developer & Designer" class="mt-2 block w-full bg-gray-700/50 border border-gray-600 rounded-lg p-3 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-custom-teal focus:border-custom-teal">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bio -->
+                    <div>
+                        <label for="bio" class="block text-sm font-medium text-custom-teal">Your Bio</label>
+                        <textarea id="bio" name="bio" rows="4" class="mt-2 block w-full bg-gray-700/50 border border-gray-600 rounded-lg p-3 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-custom-teal focus:border-custom-teal">Passionate about creating clean and functional web experiences. I'm skilled in React and Node.js, and I'm looking to dive deeper into 3D animation with Three.js. Let's connect and build something cool!</textarea>
+                    </div>
+
+                    <!-- Skills -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <!-- Skills You Have -->
+                        <div>
+                            <label for="skills-have" class="block text-sm font-medium text-custom-teal">Skills I Have</label>
+                            <textarea id="skills-have" name="skills-have" rows="4" class="mt-2 block w-full bg-gray-700/50 border border-gray-600 rounded-lg p-3 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-custom-teal focus:border-custom-teal" placeholder="JavaScript, React, Figma...">JavaScript (ES6+), React & Next.js, Node.js & Express, UI/UX Design (Figma)</textarea>
+                            <p class="mt-2 text-xs text-gray-500">Enter skills separated by commas.</p>
+                        </div>
+                        
+                        <!-- Skills You Want -->
+                        <div>
+                            <label for="skills-want" class="block text-sm font-medium text-custom-teal">Skills I Want</label>
+                            <textarea id="skills-want" name="skills-want" rows="4" class="mt-2 block w-full bg-gray-700/50 border border-gray-600 rounded-lg p-3 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-custom-teal focus:border-custom-teal" placeholder="Three.js, Python, Go...">Three.js, Python (Data Science), Go (Golang)</textarea>
+                            <p class="mt-2 text-xs text-gray-500">Enter skills separated by commas.</p>
+                        </div>
+                    </div>
+
+                    <!-- Form Buttons -->
+                    <div class="flex justify-end items-center space-x-4 pt-4">
+                        <span id="save-message" class="text-custom-teal font-medium"></span>
+                        <button type="button" class="border-2 border-gray-600 text-gray-400 font-bold py-2 px-6 rounded-lg text-md hover:bg-gray-700 hover:text-white transition-all duration-300">
+                            Cancel
+                        </button>
+                        <button type="submit" class="bg-custom-teal text-gray-900 font-bold py-2 px-8 rounded-lg text-md hover:bg-opacity-90 shadow-lg shadow-teal-500/20 transition-all duration-300 transform hover:scale-105">
+                            Save Changes
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-gray-800 mt-24">
+        <div class="container mx-auto px-6 py-8 text-center text-gray-500">
+            <a href="index.html" class="flex items-center justify-center space-x-2 text-lg font-bold">
+                <!-- Placeholder Logo Icon -->
+                <svg class="w-6 h-6 text-custom-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.218 10.372c.364.01.728.019 1.092.019.364 0 .728-.009 1.092-.019m-1.092 5.618c.364.01.728.019 1.092.019.364 0 .728-.009 1.092-.019m-1.092-2.809c.364.01.728.019 1.092.019.364 0 .728-.009 1.092-.019m-7.644-5.618c.364.01.728.019 1.092.019.364 0 .728-.009 1.092-.019m-1.092 5.618c.364.01.728.019 1.092.019.364 0 .728-.009 1.092-.019m-1.092-2.809c.364.01.728.019 1.092.019.364 0 .728-.009 1.092-.019M4.782 10.372c.364.01.728.019 1.092.019.364 0 .728-.009 1.092-.019m-1.092 5.618c.364.01.728.019 1.092.019.364 0 .728-.009 1.092-.019m-1.092-2.809c.364.01.728.019 1.092.019.364 0 .728-.009 1.092-.019M9 12a3 3 0 11-6 0 3 3 0 016 0zm12 0a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                <span class="text-white">MICRO</span>
+                <span class="text-custom-teal">SKILL SWAP</span>
+            </a>
+            <p class="mt-4 text-sm">
+                &copy; 2025 Micro Skill Swap. All Rights Reserved.
+            </p>
+            <p class="text-xs mt-2">
+                Designed to Connect. Learn. Collaborate.
+            </p>
+            <p class="text-xs mt-2">
+                Designed by Omkar Yargal
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- Get All Form Elements ---
+            const profileForm = document.getElementById('profile-form');
+            const saveMessage = document.getElementById('save-message');
+            
+            // Inputs
+            const profilePicPreview = document.getElementById('profile-pic-preview');
+            const profilePicUrlInput = document.getElementById('profile-pic-url');
+            const fullNameInput = document.getElementById('full-name');
+            const titleInput = document.getElementById('title');
+            const bioInput = document.getElementById('bio');
+            const skillsHaveInput = document.getElementById('skills-have');
+            const skillsWantInput = document.getElementById('skills-want');
+            
+            const storageKey = 'microSkillSwapProfile';
+            const defaultPic = 'https://placehold.co/200x200/2d3748/00e0c6?text=AJ';
+
+            // --- 1. Load Profile from localStorage ---
+            function loadProfile() {
+                const savedProfile = localStorage.getItem(storageKey);
+                
+                if (savedProfile) {
+                    const profile = JSON.parse(savedProfile);
+                    
+                    // Populate all fields with saved data
+                    fullNameInput.value = profile.name || '';
+                    titleInput.value = profile.title || '';
+                    bioInput.value = profile.bio || '';
+                    skillsHaveInput.value = profile.skillsHave || '';
+                    skillsWantInput.value = profile.skillsWant || '';
+                    profilePicUrlInput.value = profile.picUrl || '';
+                    
+                    // Update profile picture preview
+                    profilePicPreview.src = profile.picUrl || defaultPic;
+                    
+                    // Handle error in case saved image link is broken
+                    profilePicPreview.onerror = () => {
+                        profilePicPreview.src = defaultPic;
+                    };
+                }
+            }
+
+            // --- 2. Save Profile to localStorage ---
+            function saveProfile(event) {
+                event.preventDefault(); // Stop form from reloading the page
+                
+                // Create a profile object from form values
+                const profile = {
+                    name: fullNameInput.value,
+                    title: titleInput.value,
+                    bio: bioInput.value,
+                    skillsHave: skillsHaveInput.value,
+                    skillsWant: skillsWantInput.value,
+                    picUrl: profilePicUrlInput.value
+                };
+
+                // Save the object to localStorage as a JSON string
+                localStorage.setItem(storageKey, JSON.stringify(profile));
+
+                // Show a temporary "Saved!" message
+                saveMessage.textContent = 'Profile Saved!';
+                setTimeout(() => {
+                    saveMessage.textContent = '';
+                }, 3000); // Clear message after 3 seconds
+            }
+
+            // --- 3. Attach Event Listeners ---
+            profileForm.addEventListener('submit', saveProfile);
+            
+            // Load the profile as soon as the page is ready
+            loadProfile();
+        });
+    </script>
+
+</body>
+</html>
